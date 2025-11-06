@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizz — Forças Interiores do Professor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f6fa; color: #333; margin:0; padding:20px; }
+    .container { max-width:700px; margin:auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    h1 { text-align:center; }
+    .question { margin-bottom:25px; }
+    label { display:block; margin-bottom:8px; cursor:pointer; }
+    input[type=radio] { margin-right:8px; }
+    button { background:#0984e3; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-size:16px; transition: background 0.3s; }
+    button:hover { background:#74b9ff; }
+    .result { text-align:center; background:#dfe6e9; padding:20px; border-radius:8px; margin-top:20px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Quizz — Forças Interiores do Professor</h1>
+    <form id="quizForm">
+      <div id="quiz"></div>
+      <button type="submit">Ver Resultado</button>
+    </form>
+    <div id="result" class="result"></div>
+  </div>
+  <script>
+    const quizData = [
+      { question: "1️⃣ Quando algo não sai como planeado numa aula, o que faz primeiro?", answers: {a: "Fico frustrado e tento seguir o plano até ao fim.", b: "Respiro fundo e procuro adaptar a atividade.", c: "Peço sugestões aos alunos e transformo o momento num desafio conjunto."} },
+      { question: "2️⃣ Quando sente que a motivação está em baixa, qual é o seu impulso?", answers: {a: "Penso que é normal e deixo passar.", b: "Relembro o motivo pelo qual escolhi ensinar.", c: "Procuro novas ideias ou atividades que me façam voltar a sentir entusiasmo."} },
+      { question: "3️⃣ Quando um aluno erra ou se descontrola emocionalmente, o que faz?", answers: {a: "Corrijo imediatamente para manter a disciplina.", b: "Tento compreender o que pode estar por trás do comportamento.", c: "Dou-lhe um tempo e depois converso com calma."} },
+      { question: "4️⃣ Um aluno faz uma pergunta para a qual não sabe a resposta. O que faz?", answers: {a: "Tento contornar o assunto para não mostrar insegurança.", b: "Admito que não sei e proponho investigar juntos.", c: "Peço ao aluno para procurar a resposta e partilhar com a turma."} },
+      { question: "5️⃣ Quando alguém lhe dá um feedback construtivo, qual é a sua reação?", answers: {a: "Fico na defensiva.", b: "Ouço com atenção e reflito se faz sentido.", c: "Agradeço e pergunto o que posso melhorar concretamente."} },
+      { question: "6️⃣ Como reage quando sente irritação ou stress na sala de aula?", answers: {a: "Tento ignorar, mas fico tenso por dentro.", b: "Faço uma pausa curta e respiro antes de responder.", c: "Transformo o momento numa oportunidade de conversa ou descontração."} },
+      { question: "7️⃣ O que o faz sentir-se realizado como professor?", answers: {a: "Cumprir o programa e atingir os resultados esperados.", b: "Ver os alunos a participarem e compreenderem o conteúdo.", c: "Sentir que os alunos crescem não só em saber, mas também em humanidade."} }
+    ];
+    const quizContainer = document.getElementById("quiz");
+    const resultContainer = document.getElementById("result");
+    const form = document.getElementById("quizForm");
+
+    quizData.forEach((q,index)=>{
+      const div=document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML=`<h2>${q.question}</h2>${Object.keys(q.answers).map(letter=>`<label><input type="radio" name="question${index}" value="${letter}">${q.answers[letter]}</label>`).join("")}`;
+      quizContainer.appendChild(div);
+    });
+
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      const answers=form.querySelectorAll("input[type=radio]:checked");
+      if(answers.length<quizData.length){alert("⚠️ Por favor, responda a todas as perguntas antes de ver o resultado."); return;}
+      let countA=0,countB=0,countC=0;
+      answers.forEach(a=>{if(a.value==="a") countA++; if(a.value==="b") countB++; if(a.value==="c") countC++;});
+      let resultText="";
+      if(countA>countB && countA>countC){ resultText="✨ Tem grande força e rigor, mas pode beneficiar de mais leveza e flexibilidade."; }
+      else if(countB>=countA && countB>=countC){ resultText="🌿 Equilibrado e consciente — mantém o foco e a empatia. Continue a nutrir o seu autoconhecimento."; }
+      else { resultText="💫 Inspira pela autenticidade — ensina com o coração e aprende com cada experiência."; }
+      resultContainer.innerHTML=`<h2>O seu resultado:</h2><p>${resultText}</p>`;
+      resultContainer.style.display="block";
+      window.scrollTo(0,document.body.scrollHeight);
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
+### ✅ **Como usar no Google Drive**
+1. Guarda o código acima num ficheiro chamado:  
+   ```
+   quiz_professor.html
+   ```
+2. Vai a [Google Drive](https://drive.google.com) → **Novo → Upload de ficheiro** → seleciona `quiz_professor.html`.  
+3. Depois de carregado, clica com o botão direito → **Obter link** → **Alterar para “Qualquer pessoa com o link”**.  
+4. Abre o link no navegador — o quiz vai funcionar completamente.
+
+---
+
+Se quiseres, posso também criar um **passo extra para abrir o quiz direto no navegador como uma página web pública**, sem precisares de fazer download — tipo um mini-site hospedado pelo Google Drive.  
+
+Queres que eu faça isso também?
